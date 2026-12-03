@@ -203,6 +203,9 @@ function classifyProject(project) {
   const text = `${project.name} ${project.description}`.toLowerCase();
   const tags = [];
 
+  if (text.includes('react')) tags.push('React');
+  if (text.includes('typescript')) tags.push('TypeScript');
+  if (text.includes('supabase')) tags.push('Supabase');
   if (text.includes('python')) tags.push('Python');
   if (text.includes('pyautogui')) tags.push('PyAutoGUI');
   if (text.includes('openpyxl')) tags.push('openpyxl');
@@ -215,29 +218,33 @@ function classifyProject(project) {
   if (tags.length === 0) tags.push('Automação');
 
   const cats = [];
-  if (text.includes('python') || text.includes('sql') || text.includes('csv') || text.includes('compatibilidade')) {
-    cats.push('python');
-  }
-  if (
-    text.includes('fiscal') ||
-    text.includes('protheus') ||
-    text.includes('sefaz') ||
-    text.includes('centro de custo') ||
-    text.includes('notas fiscais') ||
-    text.includes('di')
-  ) {
+  if (text.includes('caixaclaro')) {
     cats.push('fiscal');
+  } else {
+    if (text.includes('python') || text.includes('sql') || text.includes('csv') || text.includes('compatibilidade')) {
+      cats.push('python');
+    }
+    if (
+      text.includes('fiscal') ||
+      text.includes('protheus') ||
+      text.includes('sefaz') ||
+      text.includes('centro de custo') ||
+      text.includes('notas fiscais') ||
+      /\bdi\b/.test(text)
+    ) {
+      cats.push('fiscal');
+    }
+    if (
+      text.includes('sharepoint') ||
+      text.includes('renomear') ||
+      text.includes('pastas') ||
+      text.includes('etiquetas') ||
+      text.includes('organização')
+    ) {
+      cats.push('arquivos');
+    }
+    if (cats.length === 0) cats.push('fiscal');
   }
-  if (
-    text.includes('sharepoint') ||
-    text.includes('renomear') ||
-    text.includes('pastas') ||
-    text.includes('etiquetas') ||
-    text.includes('organização')
-  ) {
-    cats.push('arquivos');
-  }
-  if (cats.length === 0) cats.push('fiscal');
 
   const labelMap = {
     python: 'Python & Dados',
@@ -309,7 +316,7 @@ function renderExperience(list) {
           <span class="timeline-node" aria-hidden="true"></span>
           <div class="timeline-head">
             <div>
-              <div class="timeline-role">${escapeHtml(job.role)} <span class="timeline-toggle-hint">${isCurrent ? '▾' : '▾'}</span></div>
+              <div class="timeline-role">${escapeHtml(job.role)} <span class="timeline-toggle-hint">▾</span></div>
               <div class="timeline-company">${escapeHtml(job.company)} · ${escapeHtml(job.type)}</div>
             </div>
             <div class="timeline-badges">
@@ -342,18 +349,61 @@ function renderProjects(list, filter = 'all') {
   const featured = list.filter(isFeatured);
   const numbered = list.filter((p) => !isFeatured(p));
 
-  if (filter === 'all') {
+  const filteredFeatured = featured.filter((p) => {
+    if (filter === 'all') return true;
+    return classifyProject(p).cats.includes(filter);
+  });
+
+  if (filteredFeatured.length > 0) {
     featuredContainer.hidden = false;
-    featuredContainer.innerHTML = featured
-      .map((project, idx) => {
+    featuredContainer.innerHTML = filteredFeatured
+      .map((project) => {
         const meta = classifyProject(project);
+        const isCaixaClaro = project.name.toLowerCase().includes('caixaclaro');
         const isPanel = project.name.toLowerCase().includes('painel');
+        const isFeriado = project.name.toLowerCase().includes('feriado');
         const pIdx = list.indexOf(project);
+
+        if (isCaixaClaro) {
+          return `
+            <article class="spotlight-card featured-card featured-flagship" data-project-idx="${pIdx}" data-category="erp ${escapeHtml(meta.cats.join(' '))}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(project.name)}">
+              <div class="flagship-info">
+                <div class="featured-top">
+                  <span class="featured-tag">Produto em Produção · SaaS</span>
+                  <span class="project-cat">${meta.primaryLabel}</span>
+                </div>
+                <h3 class="featured-title">${escapeHtml(project.name)}</h3>
+                <p class="featured-desc">${escapeHtml(project.description)}</p>
+                <div class="project-tags">
+                  ${meta.tags.map((t) => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="flagship-actions">
+                  ${
+                    project.url
+                      ? `<a class="project-link" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">Abrir App ao vivo ↗</a>`
+                      : ''
+                  }
+                  <button type="button" class="btn-ghost btn-sm flagship-details-btn">Ver detalhes</button>
+                </div>
+              </div>
+              <div class="app-preview-frame">
+                <div class="app-preview-bar">
+                  <span class="app-preview-dots"><i></i><i></i><i></i></span>
+                  <span class="app-preview-url">meunegocio-facil.netlify.app</span>
+                </div>
+                <div class="app-preview-body">
+                  <img src="caixaclaro-preview.jpg" alt="Preview do aplicativo CaixaClaro — Gestão Simples PJ e PF" loading="lazy" />
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
         return `
-          <article class="featured-card spotlight-card" data-project-idx="${pIdx}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(project.name)}">
+          <article class="featured-card spotlight-card" data-project-idx="${pIdx}" data-category="${escapeHtml(meta.cats.join(' '))}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(project.name)}">
             <div>
               <div class="featured-top">
-                <span class="featured-tag">${idx <= 1 ? 'Destaque' : 'Ferramenta Python'}</span>
+                <span class="featured-tag">${isFeriado ? 'Destaque' : 'Ferramenta Python'}</span>
                 <span class="project-cat">${meta.primaryLabel}</span>
               </div>
               <h3 class="featured-title">${escapeHtml(project.name)}</h3>
@@ -390,14 +440,13 @@ function renderProjects(list, filter = 'all') {
     featuredContainer.innerHTML = '';
   }
 
-  const pool = filter === 'all' ? numbered : list;
-  const filtered = pool.filter((p) => {
+  const filtered = numbered.filter((p) => {
     if (filter === 'all') return true;
     return classifyProject(p).cats.includes(filter);
   });
 
   gridContainer.innerHTML = filtered
-    .map((project, i) => {
+    .map((project) => {
       const meta = classifyProject(project);
       const match = String(project.name).match(/^(\d+)\.\s*(.*)$/);
       const numLabel = match ? `#${match[1].padStart(2, '0')}` : 'Destaque';
@@ -405,7 +454,7 @@ function renderProjects(list, filter = 'all') {
 
       const pIdx = list.indexOf(project);
       return `
-        <article class="project-card spotlight-card" data-project-idx="${pIdx}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(cleanName)}">
+        <article class="project-card spotlight-card" data-project-idx="${pIdx}" data-category="${escapeHtml(meta.cats.join(' '))}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(cleanName)}">
           <div>
             <div class="project-head">
               <span class="project-num">${numLabel}</span>
@@ -1003,7 +1052,13 @@ function setupProjectModal() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (backdrop.hidden) return;
+    if (backdrop.hidden) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-project-idx]')) {
+        e.preventDefault();
+        showProject(Number(e.target.dataset.projectIdx));
+      }
+      return;
+    }
     if (e.key === 'Escape') closeModal();
     else if (e.key === 'ArrowLeft') showProject(currentIdx - 1);
     else if (e.key === 'ArrowRight') showProject(currentIdx + 1);
@@ -1015,11 +1070,6 @@ function setupProjectModal() {
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeModal();
   });
-
-  const caixaDetailsBtn = document.getElementById('caixaclaroDetailsBtn');
-  if (caixaDetailsBtn) {
-    caixaDetailsBtn.addEventListener('click', () => showProject(0));
-  }
 }
 
 async function init() {

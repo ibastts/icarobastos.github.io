@@ -176,6 +176,50 @@ const fallbackProfile = {
 let allProjects = [];
 let activeFilter = 'all';
 
+const skillDetailsMap = {
+  'excel avançado / tabelas dinâmicas':
+    'Tabelas dinâmicas, conciliação e controle mensal de retrabalhos operacionais e centros de custo.',
+  'power bi':
+    'Modelagem de dados e painéis analíticos para acompanhamento de indicadores operacionais e financeiros.',
+  protheus:
+    'Lançamento de títulos financeiros, ajuste de centros de custo, cadastros e tratamento de relatórios (GT1444).',
+  workfinity:
+    'Geração de relatórios operacionais e acompanhamento contínuo de ordens de serviço.',
+  lexio:
+    'Criação, envio e monitoramento completo do ciclo de contratos até a assinatura.',
+  'pacote office':
+    'Padronização de planilhas, relatórios gerenciais e documentos administrativos.',
+  'rotinas fiscais (e-cac / e115 / cce)':
+    'Lançamentos de impostos federais via e-CAC e E115, emissão de CCE e conformidade fiscal.',
+  'conciliação bancária':
+    'Conferência entre extratos bancários e registros internos, lançamentos e estornos de cartões.',
+  python:
+    'Scripts em produção para automação SEFAZ-AM, manipulação de planilhas com openpyxl e integração com APIs.',
+  sql:
+    'Consultas para auditoria, identificação e correção de inconsistências de centro de custo no ERP Protheus.',
+  'power automate':
+    'Orquestração de fluxos corporativos, notificações e movimentação de arquivos no ecossistema Microsoft.'
+};
+
+const techStackDetailsMap = {
+  python: 'Linguagem base das automações fiscais e operacionais em produção.',
+  sql: 'Consultas de auditoria e correção de divergências contábeis no ERP Protheus.',
+  openpyxl: 'Leitura, tratamento e formatação automatizada de planilhas Excel e relatórios GT1444.',
+  pyautogui: 'Automação de interface no portal SEFAZ-AM para consulta e download de extratos de DI.',
+  'power bi': 'Visualização de dados e dashboards para indicadores administrativos e fiscais.',
+  'power automate': 'Automação de fluxos de trabalho e integração entre documentos e notificações.',
+  protheus: 'ERP utilizado para títulos financeiros, cadastros, centros de custo e relatórios.',
+  'e-cac / e115': 'Obrigações federais, lançamentos fiscais e emissão de Carta de Correção Eletrônica (CCE).',
+  sharepoint: 'Rotinas automatizadas de organização e movimentação de documentos fiscais em nuvem.'
+};
+
+function triggerSkillAnimation(el, className = 'skill-anim') {
+  if (!el) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -287,23 +331,116 @@ function renderSkills(containerId, countId, list) {
   if (countEl) countEl.textContent = `${items.length} skills`;
 
   container.innerHTML = items
-    .map(
-      (skill) => `
-      <div class="skill-row">
+    .map((skill) => {
+      const key = String(skill.name || '').trim().toLowerCase();
+      const detail =
+        skill.detail ||
+        skillDetailsMap[key] ||
+        `Aplicação prática em rotinas administrativas e projetos técnicos (${Number(skill.level) || 0}% de proficiência).`;
+      return `
+      <button type="button" class="skill-row" aria-expanded="false">
         <div class="skill-label">
           <span>
             ${escapeHtml(skill.name)}
             ${skill.source ? `<span class="skill-source">— ${escapeHtml(skill.source)}</span>` : ''}
           </span>
-          <span class="skill-pct">${Number(skill.level) || 0}%</span>
+          <span class="skill-meta-right">
+            <span class="skill-pct">${Number(skill.level) || 0}%</span>
+            <span class="skill-chevron" aria-hidden="true">▾</span>
+          </span>
         </div>
         <div class="skill-bar-track">
           <div class="skill-bar-fill" data-level="${Number(skill.level) || 0}"></div>
         </div>
-      </div>
-    `
-    )
+        <div class="skill-detail-wrap">
+          <div class="skill-detail-inner">
+            <p class="skill-detail-text">${escapeHtml(detail)}</p>
+          </div>
+        </div>
+      </button>
+    `;
+    })
     .join('');
+
+  container.querySelectorAll('.skill-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const wasActive = row.classList.contains('is-active');
+      container.querySelectorAll('.skill-row').forEach((other) => {
+        other.classList.remove('is-active');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasActive) {
+        row.classList.add('is-active');
+        row.setAttribute('aria-expanded', 'true');
+        const detailInner = row.querySelector('.skill-detail-inner');
+        triggerSkillAnimation(detailInner, 'is-updating');
+      }
+    });
+  });
+}
+
+function setupTechPills() {
+  const box = document.querySelector('.stack-pills-box');
+  const pillsContainer = box?.querySelector('.stack-pills');
+  if (!box || !pillsContainer) return;
+
+  let detailWrap = document.getElementById('techStackDetailWrap');
+  if (!detailWrap) {
+    detailWrap = document.createElement('div');
+    detailWrap.id = 'techStackDetailWrap';
+    detailWrap.className = 'tech-pill-detail-wrap';
+    detailWrap.setAttribute('aria-live', 'polite');
+    detailWrap.innerHTML = `
+      <div class="tech-pill-detail-inner">
+        <div class="tech-pill-detail-card">
+          <span class="tech-pill-detail-name" id="techStackDetailName"></span>
+          <span id="techStackDetailText"></span>
+        </div>
+      </div>
+    `;
+    box.appendChild(detailWrap);
+  }
+
+  const detailInner = detailWrap.querySelector('.tech-pill-detail-inner');
+  const detailName = document.getElementById('techStackDetailName');
+  const detailText = document.getElementById('techStackDetailText');
+  const pills = Array.from(pillsContainer.querySelectorAll('.tech-pill'));
+
+  function togglePill(pill) {
+    const wasActive = pill.classList.contains('active');
+    pills.forEach((p) => {
+      p.classList.remove('active');
+      p.setAttribute('aria-pressed', 'false');
+    });
+
+    if (wasActive) {
+      detailWrap.classList.remove('is-open');
+      return;
+    }
+
+    const label = pill.textContent.trim();
+    const key = label.toLowerCase();
+    pill.classList.add('active');
+    pill.setAttribute('aria-pressed', 'true');
+    detailName.textContent = label;
+    detailText.textContent =
+      techStackDetailsMap[key] || `Tecnologia aplicada nos fluxos e automações do portfólio.`;
+    detailWrap.classList.add('is-open');
+    triggerSkillAnimation(detailInner, 'is-updating');
+  }
+
+  pills.forEach((pill) => {
+    pill.setAttribute('role', 'button');
+    pill.setAttribute('tabindex', '0');
+    pill.setAttribute('aria-pressed', 'false');
+    pill.addEventListener('click', () => togglePill(pill));
+    pill.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePill(pill);
+      }
+    });
+  });
 }
 
 function renderExperience(list) {
@@ -981,7 +1118,7 @@ function setupPillarBars() {
   container.innerHTML = pillars
     .map(
       (p, i) => `
-      <button type="button" class="pillar-col ${i === 0 ? 'active' : ''}" data-pillar="${i}">
+      <button type="button" class="pillar-col ${i === 0 ? 'active' : ''}" data-pillar="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
         <div class="pillar-track">
           <div class="pillar-bar" style="height: ${p.pct}%"></div>
         </div>
@@ -991,17 +1128,28 @@ function setupPillarBars() {
     )
     .join('');
 
-  function selectPillar(idx) {
+  let activeIdx = 0;
+
+  function selectPillar(idx, forceAnim = false) {
+    if (idx === activeIdx && !forceAnim) return;
+    activeIdx = idx;
     const p = pillars[idx];
-    container.querySelectorAll('.pillar-col').forEach((c, i) => c.classList.toggle('active', i === idx));
+    container.querySelectorAll('.pillar-col').forEach((c, i) => {
+      const isAct = i === idx;
+      c.classList.toggle('active', isAct);
+      c.setAttribute('aria-pressed', String(isAct));
+    });
     valEl.textContent = `${p.pct}%`;
     nameEl.textContent = p.name;
     detailEl.textContent = p.detail;
+    triggerSkillAnimation(valEl, 'skill-anim');
+    triggerSkillAnimation(nameEl, 'skill-anim');
+    triggerSkillAnimation(detailEl, 'skill-anim');
   }
 
   container.querySelectorAll('.pillar-col').forEach((col) => {
-    col.addEventListener('click', () => selectPillar(Number(col.dataset.pillar)));
-    col.addEventListener('mouseenter', () => selectPillar(Number(col.dataset.pillar)));
+    col.addEventListener('click', () => selectPillar(Number(col.dataset.pillar), true));
+    col.addEventListener('mouseenter', () => selectPillar(Number(col.dataset.pillar), false));
   });
 }
 
@@ -1080,6 +1228,7 @@ async function init() {
   setupKpiAnimations();
   setupEfficiencyChart();
   setupPillarBars();
+  setupTechPills();
   setupProjectModal();
 
   document.getElementById('footerYear').textContent = new Date().getFullYear();

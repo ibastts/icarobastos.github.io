@@ -1,364 +1,570 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Currículo Digital de Ícaro Bastos — Profissional Administrativo, Rotinas Fiscais, Financeiras, ERP Protheus, Python, SQL e Automação de Processos.">
-  <meta name="theme-color" content="#120f0d">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ícaro Bastos — Currículo Digital">
-  <meta property="og:description" content="Assistente Administrativo | Dados & Automação de Processos (Python, SQL, Power BI, Protheus).">
-  <meta property="og:url" content="https://ibastts.github.io/icarobastos.github.io/">
-  <meta property="og:image" content="https://ibastts.github.io/icarobastos.github.io/featured-curriculo.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Ícaro Bastos — Currículo Digital</title>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ícaro Bastos | Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- Ambient Glassmorphism Background -->
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-backdrop"></div>
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-orb bg-orb-3"></div>
-    <div class="bg-noise"></div>
-  </div>
-
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <a href="#topo" class="brand" aria-label="Início">
-        <span class="brand-mark">
-          <img src="profile.jpg" alt="Ícaro Bastos" class="avatar-img" onerror="this.style.display='none'">
-          <span class="avatar-fallback">IB</span>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Ícaro Bastos</span>
-          <span class="brand-sub">curriculo.json</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <span class="pill-indicator" id="navPill" aria-hidden="true"></span>
-        <a href="#sobre" class="nav-link active">Sobre</a>
-        <a href="#competencias" class="nav-link">Competências</a>
-        <a href="#experiencia" class="nav-link">Experiência</a>
-        <a href="#projetos" class="nav-link">Automações</a>
-        <a href="#formacao" class="nav-link">Formação</a>
+  <body>
+    <!-- header -->
+    <header class="navbar-fixed-top">
+      <div id="scroll-progress"></div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Início</a></li>
+          <li><a href="#skill">Habilidades</a></li>
+          <li><a href="#experience">Experiência</a></li>
+          <li><a href="#projects">Projetos</a></li>
+          <li><a href="#education"><span class="hidden-xs">Formação &amp; </span>Idiomas</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
       </nav>
+    </header>
+    <!-- ./header -->
 
-      <div class="nav-actions">
-        <button type="button" class="icon-btn cmd-trigger" id="cmdTrigger" title="Menu rápido (Ctrl+K)" aria-label="Abrir menu rápido">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="cmd-label">Atalhos</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-
-        <button type="button" class="icon-btn" id="themeToggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-
-        <button type="button" class="btn-primary btn-sm" id="printBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          <span>PDF</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container" id="topo">
-    <!-- Hero Section -->
-    <section class="hero reveal" id="sobre">
-      <div class="hero-main spotlight-card">
-        <div class="hero-top">
-          <div class="avatar-wrap">
-            <div class="avatar-ring"></div>
-            <div class="avatar">
-              <img src="profile.jpg" alt="Ícaro Bastos" class="avatar-img" onerror="this.style.display='none'">
-              <span class="avatar-fallback">IB</span>
+    <!-- home -->
+    <div class="section" id="home">
+      <div class="container">
+        <div class="disply-table">
+          <div class="table-cell" data-aos="fade-up" data-aos-delay="0">
+            <div class="profile-mobile visible-xs visible-sm">
+              <img
+                src="profile.jpg"
+                class="profile-mobile-img"
+                alt="Ícaro Bastos"
+              />
+            </div>
+            <h4>Ícaro Bastos</h4>
+            <h1>Dados, Automação &amp; Gestão</h1>
+            <p class="hero-meta">Assistente Administrativo &bull; Ilhéus, BA</p>
+            <div id="herobtn">
+              <a
+                class="hero-icon-btn"
+                href="https://github.com/ibastts"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub"
+              >
+                <i class="ion-social-github"></i>
+              </a>
+              <a
+                class="hero-icon-btn"
+                href="https://www.linkedin.com/in/%C3%ADcaro-bastos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="LinkedIn"
+              >
+                <i class="ion-social-linkedin"></i>
+              </a>
             </div>
           </div>
-          <div class="status-badge">
-            <span class="pulse-dot"></span>
-            <span id="p-status">Disponível para novas oportunidades</span>
+          <div id="profilediv" class="hidden-xs hidden-sm">
+            <img
+              src="profile.jpg"
+              class="img-responsive"
+              id="profilepic"
+              alt="Ícaro Bastos"
+              data-aos="fade-left"
+              data-aos-delay="0"
+            />
           </div>
         </div>
-
-        <div class="hero-identity">
-          <h1 class="hero-name" id="p-name">Ícaro Bastos</h1>
-          <p class="hero-role">
-            <span id="p-role">Profissional Administrativo</span>
-            <span class="role-divider">·</span>
-            <span class="role-highlight">Dados &amp; Automação</span>
-          </p>
-          <div class="hero-meta">
-            <span class="meta-chip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="p-location">Ilhéus, Bahia, Brasil</span>
-            </span>
-            <span class="meta-chip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              <span>Adm. — Anhanguera (4º sem.)</span>
-            </span>
-          </div>
-        </div>
-
-        <p class="hero-summary" id="p-summary"></p>
-
-        <div class="hero-actions">
-          <button type="button" class="btn-primary" id="copyEmailBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span id="p-email-label">icarocaue79@gmail.com</span>
-          </button>
-          <a id="p-email" href="mailto:icarocaue79@gmail.com" class="btn-ghost" title="Abrir cliente de e-mail">
-            Enviar e-mail ↗
-          </a>
-          <a id="p-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            LinkedIn ↗
-          </a>
-          <a id="p-github" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            GitHub ↗
-          </a>
-        </div>
       </div>
+    </div>
+    <!-- ./home -->
 
-      <!-- KPI Bento Grid -->
-      <div class="kpi-grid">
-        <a href="#experiencia" class="kpi-card spotlight-card kpi-interactive">
-          <div class="kpi-label">Experiência Prática</div>
-          <div class="kpi-value" data-count="4" data-suffix="+ Anos">4+ Anos</div>
-          <div class="kpi-foot">Financeiro, Fiscal, DP &amp; Contratos</div>
-        </a>
-        <a href="#projetos" class="kpi-card spotlight-card kpi-interactive">
-          <div class="kpi-label">Automações Entregues</div>
-          <div class="kpi-value"><span data-count="9">9</span> <span class="kpi-sub">/ 12</span></div>
-          <div class="kpi-foot">22h/mês economizadas · 84,5% eficiência</div>
-        </a>
-        <a href="#projetos" class="kpi-card spotlight-card kpi-interactive" data-jump-filter="fiscal">
-          <div class="kpi-label">Escala Operacional</div>
-          <div class="kpi-value" data-count="8" data-suffix=" Filiais">8 Filiais</div>
-          <div class="kpi-foot">Consolidação de volumetria &amp; ERP</div>
-        </a>
-        <a href="#competencias" class="kpi-card spotlight-card kpi-interactive">
-          <div class="kpi-label">Stack Corporativa</div>
-          <div class="kpi-value" data-count="3" data-suffix=" ERPs">3 ERPs</div>
-          <div class="kpi-foot">Protheus · Workfinity · Lexio</div>
-        </a>
-      </div>
+    <!-- skill -->
+    <div class="section" id="skill">
+      <div class="container" id="skill-container">
+        <div class="col-md-12">
+          <h4>01</h4>
+          <h1 class="size-50">Minhas Habilidades</h1>
+          <div class="h-50"></div>
+        </div>
+        <section class="Skills">
+          <div class="container-skill">
+            <div class="mainSkill">
+              <div class="front" data-aos="fade-up">
+                <h2>BI &amp; Análise de Dados</h2>
+                <div class="box">
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
+                      alt="SQL"
+                    />
+                    SQL
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Excel Avançado
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Power BI
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Tabelas Dinâmicas
+                  </button>
+                </div>
+              </div>
 
-      <!-- Interactive Glass Analytics Row (Kerfa-inspired) -->
-      <div class="dash-bento">
-        <div class="dash-card spotlight-card">
-          <div class="dash-head">
-            <div>
-              <div class="dash-eyebrow">Painel de Eficiência</div>
-              <div class="dash-metric-row">
-                <span class="dash-big-val" id="chartMainVal">22h/mês</span>
-                <span class="dash-delta" id="chartDelta">+84,5% eficiência</span>
+              <div class="back" data-aos="fade-up" data-aos-delay="100">
+                <h2>Desenvolvimento &amp; Automação</h2>
+                <div class="box">
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                      alt="Python"
+                    />
+                    Python
+                  </button>
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                      alt="JavaScript"
+                    />
+                    JavaScript
+                  </button>
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                      alt="HTML5"
+                    />
+                    HTML5
+                  </button>
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                      alt="CSS3"
+                    />
+                    CSS3
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Power Automate
+                  </button>
+                </div>
+              </div>
+
+              <div class="tools" data-aos="fade-up" data-aos-delay="150">
+                <h2>Ferramentas &amp; Produtividade</h2>
+                <div class="box">
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
+                      alt="VS Code"
+                    />
+                    VS Code
+                  </button>
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                      alt="Git"
+                    />
+                    Git
+                  </button>
+                  <button type="button" class="skill-pill">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                      alt="GitHub"
+                    />
+                    GitHub
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Pacote Office
+                  </button>
+                </div>
+              </div>
+
+              <div class="datasci" data-aos="fade-up" data-aos-delay="200">
+                <h2>Gestão, ERP &amp; Fiscal</h2>
+                <div class="box">
+                  <button type="button" class="skill-pill">
+                    TOTVS Protheus
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Workfinity
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Lexio
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Rotinas Fiscais (e-CAC / E115 / CCE)
+                  </button>
+                  <button type="button" class="skill-pill">
+                    Conciliação Bancária
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="segmented-control" id="chartMetricSwitch" role="tablist" aria-label="Métrica do gráfico">
-              <span class="pill-indicator" id="chartPill" aria-hidden="true"></span>
-              <button type="button" class="seg-btn active" data-metric="hours">Horas</button>
-              <button type="button" class="seg-btn" data-metric="efficiency">Eficiência</button>
-              <button type="button" class="seg-btn" data-metric="automations">Entregas</button>
-            </div>
           </div>
+        </section>
+      </div>
+    </div>
+    <!-- ./skill -->
 
-          <div class="chart-wrap" id="splineChartWrap">
-            <svg class="spline-svg" id="splineSvg" viewBox="0 0 540 165" preserveAspectRatio="none" aria-label="Gráfico interativo de evolução"></svg>
-            <div class="chart-tooltip" id="chartTooltip" hidden>
-              <div class="chart-tooltip-label" id="tooltipLabel"></div>
-              <div class="chart-tooltip-val" id="tooltipVal"></div>
-            </div>
-          </div>
-
-          <div class="seg-bar-wrap">
-            <div class="seg-bar-head">
-              <span>Distribuição do Portfólio (clique para filtrar)</span>
-              <span class="seg-bar-hint" id="segBarHint">12 processos mapeados</span>
-            </div>
-            <div class="seg-bar" id="portfolioSegBar">
-              <button type="button" class="seg-fill seg-coral" style="width: 42%" data-filter-jump="python" title="Python & Dados"></button>
-              <button type="button" class="seg-fill seg-amber" style="width: 33%" data-filter-jump="fiscal" title="ERP & Fiscal"></button>
-              <button type="button" class="seg-fill seg-blue" style="width: 25%" data-filter-jump="arquivos" title="Arquivos & Ops"></button>
-            </div>
-            <div class="seg-legend">
-              <button type="button" class="legend-item" data-filter-jump="python"><span class="dot dot-coral"></span>Python &amp; Dados</button>
-              <button type="button" class="legend-item" data-filter-jump="fiscal"><span class="dot dot-amber"></span>ERP &amp; Fiscal</button>
-              <button type="button" class="legend-item" data-filter-jump="arquivos"><span class="dot dot-blue"></span>Arquivos &amp; Ops</button>
-            </div>
-          </div>
+    <!-- experience -->
+    <div class="section" id="experience">
+      <div class="container">
+        <div class="col-md-12">
+          <h4>02</h4>
+          <h1 class="size-50">
+            Minha<br />
+            Experiência
+          </h1>
+          <div class="h-50"></div>
         </div>
+        <div class="col-md-12">
+          <ul class="timeline">
+            <li class="timeline-event" data-aos="fade-up">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Jun 2026 – Atual</p>
+                <h3>GERTEC</h3>
+                <h4>Assistente Administrativo (Estágio) — Presencial</h4>
+                <p>
+                  &bull; Desenvolvimento e execução de scripts em <strong>Python</strong> via VS Code para automação de rotinas administrativas e fiscais, aumentando a precisão e otimizando o tempo de execução.<br />
+                  &bull; Lançamento de títulos financeiros no sistema e ajustes de centro de custo para correta alocação contábil.<br />
+                  &bull; Elaboração de <strong>tabelas dinâmicas</strong> para mensuração de retrabalhos operacionais e acompanhamento mensal de centros de custo ajustados.<br />
+                  &bull; Lançamentos de impostos federais via <strong>e-CAC e E115</strong> e elaboração de <strong>CCE (Carta de Correção Eletrônica)</strong>, mantendo a conformidade fiscal.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-event" data-aos="fade-up" data-aos-delay="100">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Fev 2025 – Jun 2026</p>
+                <h3>GÉRUN</h3>
+                <h4>Assistente Administrativo (Estágio) — Ilhéus, BA</h4>
+                <p>
+                  &bull; Manutenção e atualização de planilhas gerenciais no <strong>Excel</strong>.<br />
+                  &bull; Geração de relatórios de ordem de serviço no sistema <strong>Workfinity</strong>.<br />
+                  &bull; Criação e monitoramento de contratos no sistema <strong>Lexio</strong>, do envio até a assinatura.<br />
+                  &bull; Cadastro de clientes, vendedores e parceiros no ERP <strong>Protheus</strong>, mantendo a base organizada e atualizada.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-event" data-aos="fade-up" data-aos-delay="150">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Mar 2023 – Ago 2023</p>
+                <h3>PREFEITURA MUNICIPAL DE ILHÉUS</h3>
+                <h4>Assistente Administrativo (Estágio) — Ilhéus, BA</h4>
+                <p>
+                  &bull; Confecção de planilhas para controle e organização de informações administrativas.<br />
+                  &bull; Organização e arquivamento de documentos seguindo padrões de arquivologia.<br />
+                  &bull; Acompanhamento e controle de despesas do setor e organização de contratos públicos.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-event" data-aos="fade-up" data-aos-delay="200">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Mar 2022 – Jun 2023</p>
+                <h3>KEMIGAS</h3>
+                <h4>Assistente Administrativo (Meio período / Aprendiz) — Ilhéus, BA</h4>
+                <p>
+                  &bull; Conciliação bancária, garantindo consistência entre registros internos e extratos.<br />
+                  &bull; Processamento de lançamentos e estornos de cartões no sistema.<br />
+                  &bull; Suporte ao RH no recolhimento de assinaturas e digitalização e organização documental.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ./experience -->
 
-        <div class="dash-card spotlight-card">
-          <div class="dash-head">
-            <div>
-              <div class="dash-eyebrow">Domínio por Pilar</div>
-              <div class="dash-metric-row">
-                <span class="dash-big-val" id="pillarActiveVal">90%</span>
-                <span class="dash-delta dash-delta-neutral" id="pillarActiveName">Excel Avançado</span>
+    <!-- projects -->
+    <div class="section" id="projects">
+      <div class="container">
+        <div class="col-md-12">
+          <h4>03</h4>
+          <h1 class="size-50">
+            Meus <br />
+            Projetos
+          </h1>
+        </div>
+        <div class="main-container portfolio-inner clearfix">
+          <div class="portfolio-div">
+            <div class="portfolio">
+              <div class="categories-grid">
+                <nav class="categories">
+                  <ul class="portfolio_filter">
+                    <li><a href="#" class="active" data-filter="*">Todos</a></li>
+                    <li><a href="#" data-filter="web">Apps &amp; Web</a></li>
+                    <li><a href="#" data-filter="automacao">Python &amp; Automação</a></li>
+                    <li><a href="#" data-filter="fiscal">ERP &amp; Fiscal</a></li>
+                    <li><a href="#" data-filter="ia">IA &amp; Dados</a></li>
+                  </ul>
+                </nav>
+              </div>
+
+              <div class="portfolio_container row" data-aos="fade-up">
+                <div class="col-md-4 col-sm-6 portfolio-col" data-categories="web fiscal">
+                  <a
+                    href="https://meunegocio-facil.netlify.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio_item"
+                  >
+                    <img
+                      src="caixaclaro-preview.jpg"
+                      alt="CaixaClaro — Gestão Simples PJ e PF"
+                      class="img-responsive"
+                    />
+                    <div class="portfolio_item_hover">
+                      <div class="portfolio-border clearfix">
+                        <div class="item_info">
+                          <span>CaixaClaro — Gestão PJ e PF</span>
+                          <em>React | TypeScript | Tailwind CSS | Supabase</em>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="col-md-4 col-sm-6 portfolio-col" data-categories="ia automacao">
+                  <a
+                    href="https://github.com/ibastts/icarobastos.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio_item portfolio_card_cover"
+                  >
+                    <div class="cover-visual">
+                      <span class="cover-kicker">PRODUTIVIDADE &amp; IA</span>
+                      <strong>Feriado</strong>
+                      <p>Triagem de e-mails, boletins agendados (12h e 17h) e Telegram Bot</p>
+                    </div>
+                    <div class="portfolio_item_hover">
+                      <div class="portfolio-border clearfix">
+                        <div class="item_info">
+                          <span>Feriado — Assistente com IA</span>
+                          <em>Python | Gmail | Antigravity | Telegram Bot API</em>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="col-md-4 col-sm-6 portfolio-col" data-categories="fiscal automacao">
+                  <a
+                    href="https://github.com/ibastts/icarobastos.github.io/tree/main/Gertec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio_item portfolio_card_cover"
+                  >
+                    <div class="cover-visual">
+                      <span class="cover-kicker">ERP &amp; FISCAL</span>
+                      <strong>Automações Fiscais</strong>
+                      <p>9 automações em operação, volumetria de 8 filiais e consultas SQL no Protheus</p>
+                    </div>
+                    <div class="portfolio_item_hover">
+                      <div class="portfolio-border clearfix">
+                        <div class="item_info">
+                          <span>Automações Fiscais &amp; Volumetria</span>
+                          <em>Python | SQL | Protheus | openpyxl</em>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="col-md-4 col-sm-6 portfolio-col" data-categories="ia automacao">
+                  <a
+                    href="https://github.com/ibastts/icarobastos.github.io/tree/main/automacao"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio_item portfolio_card_cover"
+                  >
+                    <div class="cover-visual">
+                      <span class="cover-kicker">PYTHON &amp; DADOS</span>
+                      <strong>Analisador de Vagas</strong>
+                      <p>Captura, filtragem e score de compatibilidade com exportação em Excel</p>
+                    </div>
+                    <div class="portfolio_item_hover">
+                      <div class="portfolio-border clearfix">
+                        <div class="item_info">
+                          <span>Analisador de Vagas</span>
+                          <em>Python | pandas | openpyxl</em>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="col-md-4 col-sm-6 portfolio-col" data-categories="web">
+                  <a
+                    href="https://github.com/ibastts/icarobastos.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio_item"
+                  >
+                    <img
+                      src="featured-curriculo.jpg"
+                      alt="Currículo Digital e Portfólio Web"
+                      class="img-responsive"
+                    />
+                    <div class="portfolio_item_hover">
+                      <div class="portfolio-border clearfix">
+                        <div class="item_info">
+                          <span>Portfólio &amp; Currículo Web</span>
+                          <em>HTML5 | CSS3 | JavaScript | Bootstrap</em>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
-            <span class="mono-count">Clique nas barras</span>
-          </div>
-
-          <div class="pillar-bars" id="pillarBars" role="list" aria-label="Pilares técnicos"></div>
-
-          <div class="pillar-detail" id="pillarDetail">
-            Tabelas dinâmicas, conciliação e controle de retrabalho operacional.
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section reveal" id="competencias">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">01 // STACK &amp; HABILIDADES</span>
-          <h2 class="section-title">Competências Técnicas</h2>
-        </div>
-        <p class="section-desc">Base sólida em gestão administrativa, fiscal e ERPs, combinada com automação e dados.</p>
-      </div>
-
-      <div class="skills-layout">
-        <div class="surface-card spotlight-card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="card-badge badge-cyan">Domínio Consolidado</span>
-              <h3>Ferramentas &amp; Rotinas</h3>
-            </div>
-            <span class="mono-count" id="masteredCount">0 skills</span>
-          </div>
-          <div id="skills-mastered" class="skill-list"></div>
-        </div>
-
-        <div class="surface-card spotlight-card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="card-badge badge-violet">Em Evolução</span>
-              <h3>Dados &amp; Automação</h3>
-            </div>
-            <span class="mono-count" id="learningCount">0 skills</span>
-          </div>
-          <div id="skills-learning" class="skill-list"></div>
-
-          <div class="stack-pills-box">
-            <div class="stack-pills-title">Ecossistema &amp; Tecnologias Aplicadas</div>
-            <div class="stack-pills">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">SQL</span>
-              <span class="tech-pill">openpyxl</span>
-              <span class="tech-pill">PyAutoGUI</span>
-              <span class="tech-pill">Power BI</span>
-              <span class="tech-pill">Power Automate</span>
-              <span class="tech-pill">Protheus</span>
-              <span class="tech-pill">e-CAC / E115</span>
-              <span class="tech-pill">SharePoint</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section reveal" id="experiencia">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">02 // TRAJETÓRIA PROFISSIONAL</span>
-          <h2 class="section-title">Experiência</h2>
-        </div>
-        <p class="section-desc">Atuação contínua desde 2022 em rotinas fiscais, financeiras, contratuais e operacionais.</p>
-      </div>
-
-      <div id="experience-log" class="timeline"></div>
-    </section>
-
-    <!-- Projects & Automations Section -->
-    <section class="section reveal" id="projetos">
-      <div class="section-head section-head-wrap">
-        <div>
-          <span class="section-eyebrow">03 // PORTFÓLIO DE EFICIÊNCIA</span>
-          <h2 class="section-title">Projetos &amp; Automações</h2>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
-          <span class="pill-indicator" id="filterPill" aria-hidden="true"></span>
-          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
-          <button type="button" class="filter-btn" data-filter="python">Python &amp; Dados</button>
-          <button type="button" class="filter-btn" data-filter="fiscal">ERP &amp; Fiscal</button>
-          <button type="button" class="filter-btn" data-filter="arquivos">Arquivos &amp; Ops</button>
-        </div>
-      </div>
-
-      <div id="featured-projects" class="featured-grid"></div>
-      <div id="projects-list" class="project-grid"></div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="section reveal" id="formacao">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">04 // BASE ACADÊMICA</span>
-          <h2 class="section-title">Formação</h2>
-        </div>
-      </div>
-      <div id="education-list" class="edu-grid"></div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>© <span id="footerYear">2026</span> Ícaro Bastos · Ilhéus, BA</span>
-      <span class="footer-mono">Construído com HTML, CSS &amp; JS puros · Fonte: curriculo.json</span>
-    </div>
-  </footer>
-
-  <!-- Command Palette Modal -->
-  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmdInput">
-      <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cmdInput" placeholder="Ir para seção, copiar e-mail, alternar tema..." autocomplete="off">
-        <button type="button" class="cmd-esc" id="cmdClose">ESC</button>
-      </div>
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </div>
-
-  <!-- Project Quick-View Modal -->
-  <div class="cmd-backdrop project-modal-backdrop" id="projectModalBackdrop" hidden>
-    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-      <div class="pm-top">
-        <div class="pm-badges">
-          <span class="project-num" id="pmNum">#01</span>
-          <span class="project-cat" id="pmCat">Python &amp; Dados</span>
-        </div>
-        <button type="button" class="cmd-esc" id="pmClose" aria-label="Fechar detalhes">ESC</button>
-      </div>
-      <h3 class="pm-title" id="pmTitle"></h3>
-      <p class="pm-desc" id="pmDesc"></p>
-      <div class="project-tags" id="pmTags"></div>
-      <div class="pm-footer">
-        <div class="pm-nav">
-          <button type="button" class="btn-ghost btn-sm" id="pmPrev">← Anterior</button>
-          <button type="button" class="btn-ghost btn-sm" id="pmNext">Próximo →</button>
-        </div>
-        <a class="btn-primary btn-sm" id="pmLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visitar projeto ↗</a>
       </div>
     </div>
-  </div>
+    <!-- ./projects -->
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- education -->
+    <div class="section" id="education">
+      <div class="container">
+        <div class="col-md-12">
+          <h4>04</h4>
+          <h1 class="size-50">
+            Formação &amp;<br />
+            Idiomas
+          </h1>
+          <div class="h-50"></div>
+        </div>
+        <div class="col-md-12">
+          <ul class="timeline">
+            <li class="timeline-event" data-aos="fade-up">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Em andamento — 4º semestre</p>
+                <h3>Anhanguera Educacional</h3>
+                <h4>Bacharelado em Administração</h4>
+                <p>
+                  Formação voltada à gestão organizacional, processos administrativos, controle financeiro, rotinas fiscais e tomada de decisão baseada em dados.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-event" data-aos="fade-up" data-aos-delay="100">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Formação Contínua</p>
+                <h3>Hashtag Treinamentos &amp; Microsoft</h3>
+                <h4>Python, SQL e Power Automate</h4>
+                <p>
+                  Aperfeiçoamento prático em automação de processos com Python, consultas SQL em banco de dados e fluxos automatizados no ecossistema Microsoft.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-event" data-aos="fade-up" data-aos-delay="150">
+              <label class="timeline-event-icon"></label>
+              <div class="timeline-event-copy">
+                <p class="timeline-event-thumbnail">Idiomas</p>
+                <h3>Idiomas</h3>
+                <h4>Português &amp; Inglês</h4>
+                <p>
+                  &bull; <strong>Português:</strong> Nativo <br />
+                  &bull; <strong>Inglês:</strong> Intermediário
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ./education -->
 
-  <script src="script.js" defer></script>
-</body>
+    <!-- contact -->
+    <div class="section" id="contact">
+      <div class="container">
+        <div class="col-md-12">
+          <h4>05</h4>
+          <h1 class="size-50">Contato</h1>
+          <div class="h-50"></div>
+        </div>
+        <div class="col-md-12" data-aos="fade-up">
+          <div class="row">
+            <div class="col-md-3 col-sm-6 col-xs-12 contact-item">
+              <i class="ion-social-github contact-icon"></i>
+              <h3>GitHub</h3>
+              <p>
+                <a
+                  href="https://github.com/ibastts"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                  >github.com/ibastts</a
+                >
+              </p>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12 contact-item">
+              <i class="ion-social-linkedin contact-icon"></i>
+              <h3>LinkedIn</h3>
+              <p>
+                <a
+                  href="https://www.linkedin.com/in/%C3%ADcaro-bastos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                  >linkedin.com/in/ícaro-bastos</a
+                >
+              </p>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12 contact-item">
+              <i class="ion-social-whatsapp contact-icon"></i>
+              <h3>WhatsApp</h3>
+              <p>
+                <a
+                  href="https://wa.me/5573991016821"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                  >(73) 99101-6821</a
+                >
+              </p>
+            </div>
+            <div class="col-md-3 col-sm-6 col-xs-12 contact-item">
+              <i class="ion-email contact-icon"></i>
+              <h3>E-mail</h3>
+              <p>
+                <a href="mailto:icarocaue79@gmail.com" class="contact-link"
+                  >icarocaue79@gmail.com</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ./contact -->
+
+    <!-- back to top -->
+    <a href="#home" id="back-to-top" class="back-to-top" title="Voltar ao topo">
+      <i class="ion-chevron-up"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

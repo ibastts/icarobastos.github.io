@@ -17,9 +17,3 @@ Projeto em Python para captura, filtragem e cálculo de compatibilidade de vagas
 
 - **Arquivos principais:** `analisar_vagas.py`, `analisar_vagas_generico.py`, `vagas_input.xlsx`, `vagas_compatibilidade.xlsx`
 - **Tecnologias:** Python, pandas, openpyxl
-
-### 3. Automações Fiscais e Volumetria (`/automacoes-fiscais`)
-Scripts desenvolvidos para apoio às rotinas do departamento fiscal, incluindo cálculo de volumetria e consolidação de dados operacionais.
-
-- **Arquivos principais:** `volumetria_versaoatt.py`
-- **Tecnologias:** Python, openpyxl

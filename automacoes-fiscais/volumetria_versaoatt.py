@@ -1,18 +1,18 @@
 import os
 import csv
 from datetime import date, datetime
-BASE_PATH = r"C:\Users\ibastos\Gertec\NF-e Departamento Fiscal - Fiscal\Documentos"
+BASE_PATH = r"C:\Dados\Departamento Fiscal\Documentos"
 
 FILIAIS = {
-    "GB_01": os.path.join(BASE_PATH, r"1.GERTEC\2026\outros-documentos\0001-76_gertec-brasil-ios"),
-    "GB_02": os.path.join(BASE_PATH, r"1.GERTEC\2026\outros-documentos\0002-57_gertec-brasil-sao"),
-    "GB_03": os.path.join(BASE_PATH, r"1.GERTEC\2026\outros-documentos\0003-38_gertec-brasil-mao"),
-    "GB_05": os.path.join(BASE_PATH, r"1.GERTEC\2026\outros-documentos\0004-19_gertec-brasil-dia"),
-    "GB_06": os.path.join(BASE_PATH, r"1.GERTEC\2026\outros-documentos\0005-08_gertec-brasil-dia"),
-    "GERUN": os.path.join(BASE_PATH, r"2.GERUN\outros-documentos\2026"),
-    "GER7":  os.path.join(BASE_PATH, r"3.GER7\outros-documentos\2026"),
-    "MOBBUY": os.path.join(BASE_PATH, r"4.MOBBUY\outros-documentos\2026"),
-    "GTC": os.path.join(BASE_PATH, r"5.GTC\Documentos\outros-documentos\2026"),
+    "FILIAL_01": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_02": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_03": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_04": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_05": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_06": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_07":  os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_08": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
+    "FILIAL_09": os.path.join(BASE_PATH, r"Filiais\2026\outros-documentos"),
 }
 
 def pasta_mes_atual() -> str:
@@ -44,11 +44,11 @@ SERVICOS = construir_servicos_from_filiais(FILIAIS)
 # não acompanhava a virada do mês. Agora é recalculado a cada execução.
 _MMAA_ATUAL = pasta_mes_atual()
 SERVICOS.update({
-    "GERUN": caminho_servico_mes(
+    "FILIAL_06": caminho_servico_mes(
         os.path.join(BASE_PATH, r"2.GERUN\nf-servicos\2026"), _MMAA_ATUAL),
-    "GER7": caminho_servico_mes(
+    "FILIAL_07": caminho_servico_mes(
         os.path.join(BASE_PATH, r"3.GER7\nf-servicos\2026"), _MMAA_ATUAL),
-    "MOBBUY": caminho_servico_mes(
+    "FILIAL_08": caminho_servico_mes(
         os.path.join(BASE_PATH, r"4.MOBBUY\nf-serviços\2026"), _MMAA_ATUAL),
 })
 

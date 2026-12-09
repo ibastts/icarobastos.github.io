@@ -94,8 +94,8 @@
   "projects": [
     {
       "name": "CaixaClaro — Gestão Simples PJ e PF (App Web / SaaS)",
-      "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado no Netlify.",
-      "url": "https://meunegocio-facil.netlify.app"
+      "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado na Cloudflare.",
+      "url": "https://caixaclaro.gestao-pme.workers.dev"
     },
     {
       "name": "Feriado — Assistente Pessoal de Produtividade com IA",

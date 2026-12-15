@@ -98,6 +98,11 @@
       "url": "https://caixaclaro.gestao-pme.workers.dev"
     },
     {
+      "name": "Painel de Volumetria Fiscal + Assistente IA",
+      "description": "Portal web em Python para monitoramento operacional e volumetria fiscal em tempo real, com assistente inteligente (DuckDB SQL + Groq/Gemini/Ollama), busca por valor monetário dentro de PDFs, XMLs e planilhas Excel e integração somente leitura com ERP (SQL Server).",
+      "url": "https://github.com/ibastts/painel-volumetria-fiscal-ia"
+    },
+    {
       "name": "Feriado — Assistente Pessoal de Produtividade com IA",
       "description": "Ecossistema em Python integrado ao Gmail, Google Antigravity e API de Bots do Telegram: triagem inteligente de e-mails com extração de prazos e valores, boletins agendados (12h e 17h), previsão do tempo e curadoria de notícias fiscais e de IA.",
       "url": ""

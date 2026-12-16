@@ -93,6 +93,10 @@
   ],
   "projects": [
     {
+      "name": "Gravador de Tela Dual-Monitor",
+      "description": "Gravador desktop em Python (Tkinter, mss, OpenCV, NumPy e pywin32) para captura simultânea de dois monitores em MP4, com cursor visível, suporte a DPI no Windows e atalhos globais (F9/F10).",
+      "url": "https://github.com/ibastts/gravador-tela-dual-monitor"
+    },    {
       "name": "CaixaClaro — Gestão Simples PJ e PF (App Web / SaaS)",
       "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado na Cloudflare.",
       "url": "https://caixaclaro.gestao-pme.workers.dev"

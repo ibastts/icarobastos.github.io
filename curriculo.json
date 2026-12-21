@@ -96,6 +96,11 @@
       "name": "Gravador de Tela Dual-Monitor",
       "description": "Gravador desktop em Python (Tkinter, mss, OpenCV, NumPy e pywin32) para captura simultânea de dois monitores em MP4, com cursor visível, suporte a DPI no Windows e atalhos globais (F9/F10).",
       "url": "https://github.com/ibastts/gravador-tela-dual-monitor"
+    },
+    {
+      "name": "Aprovação Automática para Assistentes de IA",
+      "description": "Monitores em Python que aprovam em segundo plano os pedidos de permissão do Muse, ChatGPT, Claude, Grok e Google Antigravity, sem mover o mouse, usando Windows UI Automation, Win32 API e Chrome DevTools Protocol (Playwright). Inclui modo de conferência que só libera mensagens já aprovadas na conversa, início automático com o Windows e log de auditoria.",
+      "url": "https://github.com/ibastts/aprovacao-automatica-ia"
     },    {
       "name": "CaixaClaro — Gestão Simples PJ e PF (App Web / SaaS)",
       "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado na Cloudflare.",

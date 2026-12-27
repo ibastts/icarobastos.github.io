@@ -20,19 +20,55 @@
   ],
   "skills": {
     "mastered": [
-      { "name": "Excel Avançado / Tabelas Dinâmicas", "level": 90 },
-      { "name": "Power BI", "level": 75 },
-      { "name": "Protheus", "level": 80 },
-      { "name": "Workfinity", "level": 80 },
-      { "name": "Lexio", "level": 80 },
-      { "name": "Pacote Office", "level": 90 },
-      { "name": "Rotinas Fiscais (e-CAC / E115 / CCE)", "level": 75 },
-      { "name": "Conciliação Bancária", "level": 80 }
+      {
+        "name": "Excel Avançado / Tabelas Dinâmicas",
+        "level": 90
+      },
+      {
+        "name": "Power BI",
+        "level": 75
+      },
+      {
+        "name": "Protheus",
+        "level": 80
+      },
+      {
+        "name": "Workfinity",
+        "level": 80
+      },
+      {
+        "name": "Lexio",
+        "level": 80
+      },
+      {
+        "name": "Pacote Office",
+        "level": 90
+      },
+      {
+        "name": "Rotinas Fiscais (e-CAC / E115 / CCE)",
+        "level": 75
+      },
+      {
+        "name": "Conciliação Bancária",
+        "level": 80
+      }
     ],
     "learning": [
-      { "name": "Python", "source": "Hashtag Treinamentos", "level": 35 },
-      { "name": "SQL", "source": "Hashtag Treinamentos", "level": 30 },
-      { "name": "Power Automate", "source": "Microsoft", "level": 30 }
+      {
+        "name": "Python",
+        "source": "Hashtag Treinamentos",
+        "level": 35
+      },
+      {
+        "name": "SQL",
+        "source": "Hashtag Treinamentos",
+        "level": 30
+      },
+      {
+        "name": "Power Automate",
+        "source": "Microsoft",
+        "level": 30
+      }
     ]
   },
   "experience": [
@@ -91,6 +127,11 @@
     }
   ],
   "projects": [
+    {
+      "name": "Square PC — Player de Música Desktop Ultra-Leve",
+      "description": "Player de música desktop para Windows em C# (.NET WinForms) e Edge WebView2 com ilha dinâmica flutuante transparente (DWM 32-bit), mascote vetorial HD reativo ao grave em tempo real (WASAPI Loopback), Modo Jogo automático (~0% CPU em jogos), auto-ducking para microfone e apps externos, biblioteca offline e atalhos globais.",
+      "url": "https://github.com/ibastts/square-pc"
+    },
     {
       "name": "Aprovação Automática para Assistentes de IA",
       "description": "Monitores em Python que aprovam em segundo plano os pedidos de permissão do Muse, ChatGPT, Claude, Grok e Google Antigravity, sem mover o mouse, usando Windows UI Automation, Win32 API e Chrome DevTools Protocol (Playwright). Inclui modo de conferência que só libera mensagens já aprovadas na conversa, início automático com o Windows e log de auditoria.",

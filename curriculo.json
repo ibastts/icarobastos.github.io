@@ -15,60 +15,24 @@
     {
       "institution": "Anhanguera Educacional",
       "degree": "Bacharelado em Administração",
-      "period": "Em andamento — 5º semestre"
+      "period": "Em andamento — 4º semestre"
     }
   ],
   "skills": {
     "mastered": [
-      {
-        "name": "Excel Avançado / Tabelas Dinâmicas",
-        "level": 90
-      },
-      {
-        "name": "Power BI",
-        "level": 75
-      },
-      {
-        "name": "Protheus",
-        "level": 80
-      },
-      {
-        "name": "Workfinity",
-        "level": 80
-      },
-      {
-        "name": "Lexio",
-        "level": 80
-      },
-      {
-        "name": "Pacote Office",
-        "level": 90
-      },
-      {
-        "name": "Rotinas Fiscais (e-CAC / E115 / CCE)",
-        "level": 75
-      },
-      {
-        "name": "Conciliação Bancária",
-        "level": 80
-      }
+      { "name": "Excel Avançado / Tabelas Dinâmicas", "level": 90 },
+      { "name": "Power BI", "level": 75 },
+      { "name": "Protheus", "level": 80 },
+      { "name": "Workfinity", "level": 80 },
+      { "name": "Lexio", "level": 80 },
+      { "name": "Pacote Office", "level": 90 },
+      { "name": "Rotinas Fiscais (e-CAC / E115 / CCE)", "level": 75 },
+      { "name": "Conciliação Bancária", "level": 80 }
     ],
     "learning": [
-      {
-        "name": "Python",
-        "source": "Hashtag Treinamentos & Prática",
-        "level": 45
-      },
-      {
-        "name": "SQL",
-        "source": "Hashtag Treinamentos",
-        "level": 35
-      },
-      {
-        "name": "Power Automate",
-        "source": "Microsoft",
-        "level": 35
-      }
+      { "name": "Python", "source": "Hashtag Treinamentos & Prática", "level": 45 },
+      { "name": "SQL", "source": "Hashtag Treinamentos", "level": 35 },
+      { "name": "Power Automate", "source": "Microsoft", "level": 35 }
     ]
   },
   "experience": [
@@ -129,29 +93,9 @@
   ],
   "projects": [
     {
-      "name": "Square PC — Player de Música Desktop Ultra-Leve",
-      "description": "Player de música desktop para Windows em C# (.NET WinForms) e Edge WebView2 com ilha dinâmica flutuante transparente (DWM 32-bit), mascote vetorial HD reativo ao grave em tempo real (WASAPI Loopback), Modo Jogo automático (~0% CPU em jogos), auto-ducking para microfone e apps externos, biblioteca offline e atalhos globais.",
-      "url": "https://github.com/ibastts/square-pc"
-    },
-    {
-      "name": "Gravador de Tela Dual-Monitor",
-      "description": "Gravador desktop em Python (Tkinter, mss, OpenCV, NumPy e pywin32) para captura simultânea de dois monitores em MP4, com cursor visível, suporte a DPI no Windows e atalhos globais (F9/F10).",
-      "url": "https://github.com/ibastts/gravador-tela-dual-monitor"
-    },
-    {
-      "name": "Aprovação Automática para Assistentes de IA",
-      "description": "Monitores em Python que aprovam em segundo plano os pedidos de permissão do Muse, ChatGPT, Claude, Grok e Google Antigravity, sem mover o mouse, usando Windows UI Automation, Win32 API e Chrome DevTools Protocol (Playwright). Inclui modo de conferência que só libera mensagens já aprovadas na conversa, início automático com o Windows e log de auditoria.",
-      "url": "https://github.com/ibastts/aprovacao-automatica-ia"
-    },
-    {
       "name": "CaixaClaro — Gestão Simples PJ e PF (App Web / SaaS)",
-      "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado na Cloudflare.",
-      "url": "https://caixaclaro.gestao-pme.workers.dev"
-    },
-    {
-      "name": "Painel de Volumetria Fiscal + Assistente IA",
-      "description": "Portal web em Python para monitoramento operacional e volumetria fiscal em tempo real, com assistente inteligente (DuckDB SQL + Groq/Gemini/Ollama), busca por valor monetário dentro de PDFs, XMLs e planilhas Excel e integração somente leitura com ERP (SQL Server).",
-      "url": "https://github.com/ibastts/painel-volumetria-fiscal-ia"
+      "description": "Aplicativo financeiro completo para PMEs e autônomos: separa o caixa da empresa (PJ) do pessoal (PF), controla estoque com leitor de código de barras, gerencia entregas, gera comprovantes e relatórios em PNG e oferece 2 abas sob medida. Construído com React, TypeScript, Tailwind CSS, Supabase e publicado no Netlify.",
+      "url": "https://meunegocio-facil.netlify.app"
     },
     {
       "name": "Feriado — Assistente Pessoal de Produtividade com IA",

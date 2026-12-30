@@ -1,0 +1,204 @@
+{
+  "communities": {
+    "0": [
+      "script",
+      "script_allprojects",
+      "script_copyemail",
+      "script_fallbackprofile",
+      "script_setupspotlight",
+      "script_setuptheme",
+      "script_showtoast"
+    ],
+    "1": [
+      "script_applypillclip",
+      "script_easeinoutquad",
+      "script_getpilledges",
+      "script_setuprevealandscrollspy",
+      "script_setuprevealandscrollspy_syncnavpill",
+      "script_slidepill",
+      "script_slidepill_step"
+    ],
+    "2": [
+      "script_animateskillbars",
+      "script_fetchprofile",
+      "script_init",
+      "script_renderprofile",
+      "script_renderprojects",
+      "script_setupfilters"
+    ],
+    "3": [
+      "script_classifyproject",
+      "script_setupprojectmodal",
+      "script_setupprojectmodal_closemodal",
+      "script_setupprojectmodal_showproject"
+    ],
+    "4": [
+      "script_escapehtml",
+      "script_rendereducation",
+      "script_renderexperience",
+      "script_renderskills"
+    ],
+    "5": [
+      "script_setupcommandpalette",
+      "script_setupcommandpalette_close",
+      "script_setupcommandpalette_open",
+      "script_setupcommandpalette_rendercmds"
+    ],
+    "6": [
+      "script_easeoutquad",
+      "script_setupkpianimations",
+      "script_setupkpianimations_tick"
+    ],
+    "7": [
+      "script_setupefficiencychart",
+      "script_setupefficiencychart_renderchart",
+      "script_setupefficiencychart_renderchart_showpt"
+    ],
+    "8": [
+      "script_setuppillarbars",
+      "script_setuppillarbars_selectpillar"
+    ]
+  },
+  "cohesion": {
+    "0": 0.38095238095238093,
+    "1": 0.38095238095238093,
+    "2": 0.4,
+    "3": 0.5,
+    "4": 0.5,
+    "5": 0.8333333333333334,
+    "6": 0.6666666666666666,
+    "7": 0.6666666666666666,
+    "8": 1.0
+  },
+  "gods": [
+    {
+      "id": "script_init",
+      "label": "init()",
+      "degree": 18
+    },
+    {
+      "id": "script_slidepill",
+      "label": "slidePill()",
+      "degree": 8
+    },
+    {
+      "id": "script_escapehtml",
+      "label": "escapeHtml()",
+      "degree": 7
+    },
+    {
+      "id": "script_setupcommandpalette",
+      "label": "setupCommandPalette()",
+      "degree": 6
+    },
+    {
+      "id": "script_renderprojects",
+      "label": "renderProjects()",
+      "degree": 5
+    },
+    {
+      "id": "script_copyemail",
+      "label": "copyEmail()",
+      "degree": 4
+    },
+    {
+      "id": "script_setuprevealandscrollspy",
+      "label": "setupRevealAndScrollSpy()",
+      "degree": 4
+    },
+    {
+      "id": "script_slidepill_step",
+      "label": "step()",
+      "degree": 4
+    },
+    {
+      "id": "script_setupfilters",
+      "label": "setupFilters()",
+      "degree": 4
+    },
+    {
+      "id": "script_setupprojectmodal",
+      "label": "setupProjectModal()",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "init()",
+      "target": "copyEmail()",
+      "source_files": [
+        "script.js",
+        "script.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 0 → community 2"
+    },
+    {
+      "source": "setupCommandPalette()",
+      "target": "copyEmail()",
+      "source_files": [
+        "script.js",
+        "script.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 0 → community 5"
+    },
+    {
+      "source": "init()",
+      "target": "setupRevealAndScrollSpy()",
+      "source_files": [
+        "script.js",
+        "script.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 2"
+    },
+    {
+      "source": "setupEfficiencyChart()",
+      "target": "slidePill()",
+      "source_files": [
+        "script.js",
+        "script.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 7"
+    },
+    {
+      "source": "step()",
+      "target": "easeOutQuad()",
+      "source_files": [
+        "script.js",
+        "script.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 6"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `init()` connect `Community 2` to `Community 0`, `Community 1`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`?",
+      "why": "High betweenness centrality (0.188) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 2 inferred relationships involving `setupCommandPalette()` (e.g. with `close()` and `open()`) actually correct?",
+      "why": "`setupCommandPalette()` has 2 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `setupCommandPalette()` connect `Community 5` to `Community 0`, `Community 2`?",
+      "why": "High betweenness centrality (0.113) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `setupEfficiencyChart()` connect `Community 7` to `Community 0`, `Community 1`, `Community 2`?",
+      "why": "High betweenness centrality (0.100) - this node is a cross-community bridge."
+    }
+  ]
+}

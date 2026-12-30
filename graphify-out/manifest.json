@@ -1,0 +1,22 @@
+{
+  "curriculo.json": {
+    "mtime": 1795325562.234155,
+    "seen": 1797251460.0558603,
+    "ast_hash": "e71699ec6a234c4ea84e0af7548c5a7b",
+    "semantic_hash": "e71699ec6a234c4ea84e0af7548c5a7b",
+    "ast_empty": true
+  },
+  "script.js": {
+    "mtime": 1795325563.8997467,
+    "seen": 1797251460.0558603,
+    "ast_hash": "1b53616ece35678d7b9a9ec6f842ef02",
+    "semantic_hash": "1b53616ece35678d7b9a9ec6f842ef02"
+  },
+  "style.css": {
+    "mtime": 1795325277.2704551,
+    "seen": 1797251460.0568588,
+    "ast_hash": "9cf5e864cb599ad240efadedbaa14393",
+    "semantic_hash": "9cf5e864cb599ad240efadedbaa14393",
+    "ast_empty": true
+  }
+}

@@ -22,7 +22,7 @@ const fallbackProfile = {
     {
       institution: 'Anhanguera',
       degree: 'Bacharelado em Administração',
-      period: 'Em andamento — 4º semestre'
+      period: 'Em andamento — 5º semestre'
     }
   ],
   skills: {
